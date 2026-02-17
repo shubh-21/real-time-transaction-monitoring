@@ -1,5 +1,23 @@
+# build
 target/
-node_modules/
-.env
-.idea/
+build/
+
+# logs
 *.log
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+
+# env
+.env
+
+# node
+node_modules/
+
+# docker volumes
+data/

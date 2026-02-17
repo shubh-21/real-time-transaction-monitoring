@@ -1,0 +1,44 @@
+services:
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+    ports:
+      - "2181:2181"
+
+
+
+  transaction-ingestion-service:
+    build: ./transaction-ingestion-service
+    ports:
+      - "8080:8080"
+    depends_on:
+      - kafka
+
+  transaction-processing-service:
+    build: ./transaction-processing-service
+    depends_on:
+      - kafka
+
+  alert-management-service:
+    build: ./alert-management-service
+    ports:
+      - "8082:8082"
+    depends_on:
+      - kafka
+
+  analytics-query-service:
+    build: ./analytics-query-service
+    ports:
+      - "8083:8083"
+    depends_on:
+      - alert-management-service
+
+  api-gateway-service:
+    build: ./api-gateway-service
+    ports:
+      - "8089:8089"
+    depends_on:
+      - analytics-query-service
+      - alert-management-service
